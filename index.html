@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pomodoro Timer</title>
+
+<style>
+
+body{
+background:black;
+font-family:Arial;
+text-align:center;
+margin-top:120px;
+}
+
+#timer{
+font-size:90px;
+font-weight:bold;
+color:white;
+}
+
+#mode{
+font-size:30px;
+color:white;
+margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="mode">STUDY</div>
+<div id="timer">25:00</div>
+
+<script>
+
+let work = 1500
+let breaktime = 300
+let time = work
+let mode = "work"
+
+function update(){
+
+let m = Math.floor(time/60)
+let s = time%60
+
+document.getElementById("timer").innerHTML =
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")
+
+time--
+
+if(time < 0){
+
+if(mode === "work"){
+mode = "break"
+time = breaktime
+document.getElementById("mode").innerHTML = "BREAK"
+}else{
+mode = "work"
+time = work
+document.getElementById("mode").innerHTML = "STUDY"
+}
+
+}
+
+}
+
+setInterval(update,1000)
+
+</script>
+
+</body>
+</html>
