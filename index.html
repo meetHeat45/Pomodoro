@@ -10,23 +10,25 @@ body{
 background:black;
 font-family:Arial;
 text-align:center;
-margin-top:100px;
+margin-top:150px;
 color:white;
 }
 
 #mode{
-font-size:35px;
+font-size:45px;
 margin-bottom:10px;
 }
 
-#timer{
-font-size:90px;
-font-weight:bold;
+#session{
+font-size:28px;
+margin-bottom:40px;
 }
 
-#session{
-font-size:25px;
-margin-top:20px;
+button{
+font-size:20px;
+padding:10px 25px;
+margin:10px;
+cursor:pointer;
 }
 
 </style>
@@ -35,61 +37,63 @@ margin-top:20px;
 
 <body>
 
-<div id="mode">STUDY</div>
-<div id="timer">25:00</div>
-<div id="session">Session: 1</div>
+<div id="mode">READY</div>
+<div id="session">Session 1</div>
 
-<audio id="bell" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+<button onclick="startTimer()">START</button>
+<button onclick="stopTimer()">STOP</button>
 
 <script>
 
-let work = 1500
-let breaktime = 300
+let work = 3000
+let breaktime = 600
 
 let time = work
 let mode = "work"
+let timer = null
 let session = 1
 
-function playSound(){
-document.getElementById("bell").play()
-}
-
 function update(){
-
-let m = Math.floor(time/60)
-let s = time%60
-
-document.getElementById("timer").innerHTML =
-String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")
 
 time--
 
 if(time < 0){
 
-playSound()
-
 if(mode === "work"){
-
 mode = "break"
 time = breaktime
 document.getElementById("mode").innerHTML = "BREAK"
-
-}else{
-
+}
+else{
 mode = "work"
 time = work
 session++
+document.getElementById("mode").innerHTML = "STUDY"
+document.getElementById("session").innerHTML = "Session " + session
+}
+
+}
+
+}
+
+function startTimer(){
+
+if(timer === null){
 
 document.getElementById("mode").innerHTML = "STUDY"
-document.getElementById("session").innerHTML = "Session: " + session
+timer = setInterval(update,1000)
 
 }
 
 }
 
-}
+function stopTimer(){
 
-setInterval(update,1000)
+clearInterval(timer)
+timer = null
+document.getElementById("mode").innerHTML = "STOPPED"
+
+}
 
 </script>
 
